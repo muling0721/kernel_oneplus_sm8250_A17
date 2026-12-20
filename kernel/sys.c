@@ -1218,22 +1218,6 @@ static int override_release(char __user *release, size_t len)
 {
 	int ret = 0;
 
-	/*
-	 * HyperOS 4 / Android 17 modern BPF loaders (bpfloader, netbpfload,
-	 * uprobestatsbpfl, netd) read the kernel release via uname() and
-	 * expect a 5.15+ GKI version.  Spoof only those processes so that
-	 * vendor blobs still see the real 4.19.325 release string.
-	 */
-	if (!strncmp(current->comm, "bpfloader", TASK_COMM_LEN) ||
-	    !strncmp(current->comm, "netbpfload", TASK_COMM_LEN) ||
-	    !strncmp(current->comm, "netd", TASK_COMM_LEN) ||
-	    !strncmp(current->comm, "uprobestatsbpfl", TASK_COMM_LEN)) {
-		static const char fake_release[] = "5.15.148";
-		size_t copy = clamp_t(size_t, len, 1, sizeof(fake_release));
-
-		return copy_to_user(release, fake_release, copy);
-	}
-
 	if (current->personality & UNAME26) {
 		const char *rest = UTS_RELEASE;
 		char buf[65] = { 0 };
