@@ -31,7 +31,7 @@ jobs:
           export PATH="$RUNNER_TOOL_CACHE/clang-r416183b/bin:$PATH"
           make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld \
             CLANG_TRIPLE=aarch64-linux-gnu- \
-            vendor/kona-perf_defconfig vendor/oplus.config
+            vendor/wcedla_a17_defconfig
 
       - name: Build Image
         run: |
