@@ -1,0 +1,59 @@
+name: Build kernel Image (OnePlus 9R / sm8250 / HyperOS 4 - Android 17)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    steps:
+      - name: Checkout kernel source
+        uses: actions/checkout@v4
+
+      - name: Install host build dependencies
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            flex bison bc cpio libssl-dev libelf-dev rsync lz4 xz-utils python3 perl
+
+      - name: Fetch Clang r416183b (Clang 12) toolchain
+        run: |
+          git clone --depth=1 -b lineage-20.0 \
+            https://github.com/LineageOS/android_prebuilts_clang_kernel_linux-x86_clang-r416183b.git \
+            "$RUNNER_TOOL_CACHE/clang-r416183b"
+          "$RUNNER_TOOL_CACHE/clang-r416183b/bin/clang" --version
+
+      - name: Configure kernel (kona-perf_defconfig + oplus.config)
+        run: |
+          export PATH="$RUNNER_TOOL_CACHE/clang-r416183b/bin:$PATH"
+          make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld \
+            CLANG_TRIPLE=aarch64-linux-gnu- \
+            vendor/kona-perf_defconfig vendor/oplus.config
+
+      - name: Build Image
+        run: |
+          export PATH="$RUNNER_TOOL_CACHE/clang-r416183b/bin:$PATH"
+          make -j"$(nproc)" O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld \
+            CLANG_TRIPLE=aarch64-linux-gnu- \
+            KCFLAGS="-Wno-error=unknown-warning-option" \
+            Image
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p artifacts
+          cp out/arch/arm64/boot/Image artifacts/Image
+          cp out/System.map artifacts/System.map
+          cp out/.config artifacts/kona-perf_oplus.config
+          (cd artifacts && sha256sum Image System.map kona-perf_oplus.config > sha256sum.txt)
+          ls -lh artifacts
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel_oneplus_sm8250_A17-Image
+          path: artifacts/*
+          if-no-files-found: error
+          retention-days: 30
