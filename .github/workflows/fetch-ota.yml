@@ -1,0 +1,21 @@
+name: fetch-ota
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Get files
+        run: |
+          curl -sL -o fetch_payload.json https://raw.githubusercontent.com/muling0721/kernel_oneplus_sm8250_A17/main/fetch_payload.json
+          curl -sL -o fetch_runner.py https://raw.githubusercontent.com/muling0721/kernel_oneplus_sm8250_A17/main/fetch_runner.py
+          python3 fetch_runner.py
+      - name: Upload release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete fetch-20261220 --yes --repo "$GITHUB_REPOSITORY" || true
+          gh release create fetch-20261220 --repo "$GITHUB_REPOSITORY" --title "OTA fetch temp" --notes "temp assets for ota assembly" --latest=false
+          gh release upload fetch-20261220 out/* --repo "$GITHUB_REPOSITORY" --clobber
