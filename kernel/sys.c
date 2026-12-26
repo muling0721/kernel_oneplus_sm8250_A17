@@ -1218,6 +1218,21 @@ static int override_release(char __user *release, size_t len)
 {
 	int ret = 0;
 
+	/*
+	 * Android 17 / HyperOS 4 BPF loaders check uname().release >= 5.10.
+	 * Spoof to 5.10.236 (matching this 4.19-st21 tree's 5.10 BPF backport)
+	 * instead of 5.15 so BTF/5.15-only progs are not requested.
+	 */
+	if (!strncmp(current->comm, "bpfloader", TASK_COMM_LEN) ||
+	    !strncmp(current->comm, "netbpfload", TASK_COMM_LEN) ||
+	    !strncmp(current->comm, "netd", TASK_COMM_LEN) ||
+	    !strncmp(current->comm, "uprobestatsbpfl", TASK_COMM_LEN)) {
+		static const char fake_release[] = "5.10.236";
+		size_t copy = clamp_t(size_t, len, 1, sizeof(fake_release));
+
+		return copy_to_user(release, fake_release, copy);
+	}
+
 	if (current->personality & UNAME26) {
 		const char *rest = UTS_RELEASE;
 		char buf[65] = { 0 };
