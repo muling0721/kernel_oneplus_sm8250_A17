@@ -49,14 +49,25 @@ jobs:
             KCFLAGS="-Wno-error=unknown-warning-option" \
             Image
 
+      - name: Build dtbs (kona + oplus lemonades dtbo)
+        continue-on-error: true
+        run: |
+          export PATH="$RUNNER_TOOL_CACHE/clang-r416183b/bin:$PATH"
+          make -j"$(nproc)" O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld \
+            CLANG_TRIPLE=aarch64-linux-gnu- \
+            KCFLAGS="-Wno-error=unknown-warning-option" \
+            dtbs
+
       - name: Collect artifacts
         run: |
-          mkdir -p artifacts
+          mkdir -p artifacts/dtb
           cp out/arch/arm64/boot/Image artifacts/Image
           cp out/System.map artifacts/System.map
           cp out/.config artifacts/kernel.config
+          find out/arch/arm64/boot/dts -type f \( -name '*.dtb' -o -name '*.dtbo' \) \
+            -exec cp -v {} artifacts/dtb/ \; || true
           (cd artifacts && sha256sum Image System.map kernel.config > sha256sum.txt)
-          ls -lh artifacts
+          ls -lh artifacts artifacts/dtb
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
