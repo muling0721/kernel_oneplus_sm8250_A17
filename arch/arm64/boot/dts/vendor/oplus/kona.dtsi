@@ -44,7 +44,9 @@
 
 	ramoops: ramoops@0xB0000000 {
 		compatible = "ramoops";
+		status = "okay";
 		reg = <0 0xB0000000 0 0x00400000>;
+		unbuffered;
 		record-size = <0x40000>;
 		console-size = <0x40000>;
 		ftrace-size = <0x40000>;
