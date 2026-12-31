@@ -160,13 +160,6 @@ static ssize_t sel_write_enforce(struct file *file, const char __user *buf,
 
 	new_value = !!new_value;
 
-	/* A17 bring-up debug: force permissive and pretend setenforce succeeded */
-	if (new_value) {
-		pr_info("SELinux: force permissive: ignoring setenforce 1 from pid=%d comm=%s\n",
-			current->pid, current->comm);
-		new_value = 0;
-	}
-
 	old_value = enforcing_enabled(state);
 	if (new_value != old_value) {
 		length = avc_has_perm(&selinux_state,
