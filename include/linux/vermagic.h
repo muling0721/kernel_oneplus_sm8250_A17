@@ -32,8 +32,9 @@
 #define MODULE_RANDSTRUCT_PLUGIN
 #endif
 
+/* Pin module vermagic to baseline release so vendor .ko modules stay loadable when UTS_RELEASE is branded MuLing */
 #define VERMAGIC_STRING 						\
-	UTS_RELEASE " "							\
+	"4.19.325-cip137-st21-perf+" " "					\
 	MODULE_VERMAGIC_SMP MODULE_VERMAGIC_PREEMPT 			\
 	MODULE_VERMAGIC_MODULE_UNLOAD MODULE_VERMAGIC_MODVERSIONS	\
 	MODULE_ARCH_VERMAGIC						\

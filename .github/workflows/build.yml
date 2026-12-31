@@ -10,9 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      KBUILD_BUILD_USER: MuLing
+      KBUILD_COMPILE_BY: ""
       KBUILD_BUILD_HOST: MuLing
-      KBUILD_BUILD_VERSION: 1-MuLing
     strategy:
       fail-fast: false
       matrix:
@@ -43,13 +42,16 @@ jobs:
           export PATH="$RUNNER_TOOL_CACHE/clang-r416183b/bin:$PATH"
           make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld \
             CLANG_TRIPLE=aarch64-linux-gnu- \
+            KERNELRELEASE=4.19.325-MuLing-perf+ \
             ${{ matrix.defconfig }}
 
       - name: Build Image
         run: |
           export PATH="$RUNNER_TOOL_CACHE/clang-r416183b/bin:$PATH"
+          export KBUILD_BUILD_VERSION="1-$(date -u +%Y%m%d-%H%M%S)"
           make -j"$(nproc)" O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld \
             CLANG_TRIPLE=aarch64-linux-gnu- \
+            KERNELRELEASE=4.19.325-MuLing-perf+ \
             KCFLAGS="-Wno-error=unknown-warning-option" \
             Image
 
