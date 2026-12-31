@@ -2,13 +2,17 @@ name: Build kernel Image (OnePlus 9R / sm8250 / HyperOS 4 - Android 17)
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, enforcing-muling ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    env:
+      KBUILD_BUILD_USER: MuLing
+      KBUILD_BUILD_HOST: MuLing
+      KBUILD_BUILD_VERSION: 1-MuLing
     strategy:
       fail-fast: false
       matrix:
