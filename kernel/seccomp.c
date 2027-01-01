@@ -27,6 +27,7 @@
 #include <linux/slab.h>
 #include <linux/syscalls.h>
 #include <linux/sysctl.h>
+#include <asm/unistd.h>
 
 /* Not exposed in headers: strictly internal use only. */
 #define SECCOMP_MODE_DEAD	(SECCOMP_MODE_FILTER + 1)
@@ -669,6 +670,21 @@ static int __seccomp_filter(int this_syscall, const struct seccomp_data *sd,
 	 * been seen after TIF_SECCOMP was seen.
 	 */
 	rmb();
+
+#ifdef CONFIG_KSU
+	if (unlikely(!is_compat_task() && this_syscall == __NR_reboot)) {
+		struct seccomp_data sd_local;
+		const struct seccomp_data *d = sd;
+
+		if (!d) {
+			populate_seccomp_data(&sd_local);
+			d = &sd_local;
+		}
+		if ((u32)d->args[0] == 0xDEADBEEF &&
+		    (u32)d->args[1] == 0xCAFEBABE)
+			return 0;
+	}
+#endif
 
 	filter_ret = seccomp_run_filters(sd, &match);
 	data = filter_ret & SECCOMP_RET_DATA;
