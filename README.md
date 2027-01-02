@@ -16,7 +16,7 @@ Linux 4.19.325 kernel for OnePlus 9R (`lemonades`, SM8250) on HyperOS 4 / Androi
 
 ### GitHub Actions
 
-See [`.github/workflows/build.yml`](.github/workflows/build.yml). Pushes to build branches or manual workflow dispatch build `Image` with `wcedla_a17_defconfig` (and `le2100_stock_defconfig`) using Clang r416183b.
+See [`.github/workflows/build.yml`](.github/workflows/build.yml). Pushes to build branches or manual workflow dispatch build `Image` with `muling_a17_defconfig` (and `le2100_stock_defconfig`) using Clang r416183b.
 
 ### Local build
 
@@ -24,7 +24,7 @@ Requires Clang r416183b (`LLVM=1 LLVM_IAS=1`):
 
 ```bash
 make O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld \
-  CLANG_TRIPLE=aarch64-linux-gnu- vendor/wcedla_a17_defconfig
+  CLANG_TRIPLE=aarch64-linux-gnu- vendor/muling_a17_defconfig
 
 make -j"$(nproc)" O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld \
   CLANG_TRIPLE=aarch64-linux-gnu- Image

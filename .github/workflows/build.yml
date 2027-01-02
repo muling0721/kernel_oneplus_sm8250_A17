@@ -16,8 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: wcedla
-            defconfig: vendor/wcedla_a17_defconfig
+          - name: muling
+            defconfig: vendor/muling_a17_defconfig
           - name: stock
             defconfig: vendor/le2100_stock_defconfig
     steps:
