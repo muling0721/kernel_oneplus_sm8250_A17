@@ -2,7 +2,7 @@ name: Build kernel Image (OnePlus 9R / sm8250 / HyperOS 4 - Android 17)
 
 on:
   push:
-    branches: [ main, enforcing-muling ]
+    branches: [ main, enforcing, enforcing-susfs ]
   workflow_dispatch:
 
 jobs:

@@ -8,8 +8,9 @@ Linux 4.19.325 kernel for OnePlus 9R (`lemonades`, SM8250) on HyperOS 4 / Androi
 
 ## Branches
 
-- `main` — development / bring-up branch
-- `enforcing-muling` — SELinux Enforcing build branch
+- `main` — development branch
+- `enforcing` — SELinux Enforcing build branch (FinaSU / HyperOS 4 - Android 17 baseline)
+- `enforcing-susfs` — SELinux Enforcing + SUSFS v2.4.0 kernel patch
 
 ## Build
 
