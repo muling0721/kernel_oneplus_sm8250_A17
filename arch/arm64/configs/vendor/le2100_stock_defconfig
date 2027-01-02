@@ -5304,7 +5304,7 @@ CONFIG_DMABUF_HEAPS=y
 CONFIG_DRM_MSM=y
 CONFIG_DRM_OPLUS_NOTIFY=y
 
-# on-screen boot log (same as wcedla config)
+# on-screen boot log (same as muling_a17_defconfig)
 CONFIG_UNICODE=y
 # CONFIG_DRM_FBDEV_EMULATION is not set
 # CONFIG_FRAMEBUFFER_CONSOLE is not set
