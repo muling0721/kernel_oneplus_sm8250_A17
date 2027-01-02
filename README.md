@@ -5,7 +5,6 @@ Linux 4.19.325 kernel for OnePlus 9R (`lemonades`, SM8250) on HyperOS 4 / Androi
 ## Upstream & References
 
 - Base source: [LineageOS/android_kernel_oneplus_sm8250](https://github.com/LineageOS/android_kernel_oneplus_sm8250) (`lineage-24.0` branch, base commit [`592f8d58a`](https://github.com/LineageOS/android_kernel_oneplus_sm8250/commit/592f8d58a29f3691ea332d493806ff58c3075501)).
-- Partial reference: parts of the configuration and related changes reference [wcedla/android_kernel_oneplus_sm8250_los](https://github.com/wcedla/android_kernel_oneplus_sm8250_los) (`lineage-22.1` branch).
 
 ## Branches
 
